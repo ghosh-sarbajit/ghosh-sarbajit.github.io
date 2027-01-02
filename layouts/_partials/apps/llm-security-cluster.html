@@ -1,0 +1,71 @@
+{{- $cite := site.GetPage "/apps/citation-download" -}}
+<style>
+  [data-app="llm-security-cluster"] .frontiers{display:flex;flex-direction:column;gap:14px;margin-top:14px;}
+  [data-app="llm-security-cluster"] button.app-card{cursor:pointer;font:inherit;text-align:inherit;}
+  [data-app="llm-security-cluster"] .frontier.on{border-color:var(--accent);background:var(--accent-soft);}
+  [data-app="llm-security-cluster"] .frontier .app-go{opacity:.35;transition:opacity .2s;}
+  [data-app="llm-security-cluster"] .frontier:hover .app-go,[data-app="llm-security-cluster"] .frontier.on .app-go{opacity:1;}
+  [data-app="llm-security-cluster"] .tag{font-family:var(--mono);font-size:.68rem;padding:2px 7px;border-radius:4px;border:1px solid var(--rule);}
+  [data-app="llm-security-cluster"] .tag.flag-rising_star{color:#8a5a00;background:#fff3d6;}
+  [data-app="llm-security-cluster"] .tag.flag-landmark{color:#1c3d7a;background:#e6eefc;}
+  [data-app="llm-security-cluster"] .tag.flag-self_published{color:var(--muted);}
+  [data-app="llm-security-cluster"] .data-loading{color:var(--muted);font-family:var(--mono);font-size:.8rem;}
+</style>
+<div data-app="llm-security-cluster" data-citation-url="{{ with $cite }}{{ .RelPermalink }}{{ end }}">
+
+  <section class="block" id="frontiers">
+    <div class="wrap block-grid">
+      <div class="rail"><span class="num">01</span><h2>Two frontiers</h2></div>
+      <div class="body">
+        <p class="meta small" data-built>Loading the bundled corpus…</p>
+        <p class="hint">Each frontier is one of the two continents this app covers. Select one to scope the
+          browse view; pick nothing to see both. The subcategories below are the paper clusters within each.</p>
+        <div class="frontiers" data-frontiers></div>
+        <p class="data-loading" data-loading hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="results" data-explorer hidden>
+    <div class="wrap block-grid">
+      <div class="rail"><span class="num">02</span><h2>Explore</h2></div>
+      <div class="body">
+        <p class="meta small" data-meta></p>
+        <form class="toolbar" data-tools>
+          <input type="search" name="q" placeholder="Search title and authors" aria-label="Search">
+          <label>From <input type="number" name="yfrom" min="2007" step="1"></label>
+          <label>To <input type="number" name="yto" max="2026" step="1"></label>
+          <label>Min. citations <input type="number" name="minc" min="0" step="1" value="0"></label>
+          <label>Sort <select name="sort">
+            <option value="newest">Newest</option><option value="oldest">Oldest</option>
+            <option value="cited">Most cited</option><option value="title">Title</option></select></label>
+          <label class="check"><input type="checkbox" name="hideknown" checked> Hide papers I have</label>
+        </form>
+
+        <div class="topic-filter" data-continent-filter></div>
+        <div class="topic-filter" data-topic-filter></div>
+
+        <div class="downloads" data-downloads>
+          <div class="row">
+            <span class="small" data-count></span>
+            <button type="button" class="link-btn" data-select-shown>select all shown</button>
+            <button type="button" class="link-btn" data-select-none>clear selection</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn" data-dl="csv">CSV</button>
+            <button type="button" class="btn" data-dl="json">JSON</button>
+            <button type="button" class="btn primary" data-dl="cite">Get BibTeX →</button>
+          </div>
+          <p class="hint" data-scope></p>
+        </div>
+
+        <div class="side-panels">
+          {{ partial "apps/bib-panel.html" . }}
+        </div>
+
+        <div class="papers" data-list></div>
+        <button type="button" class="btn ghost more" data-more hidden></button>
+      </div>
+    </div>
+  </section>
+</div>
